@@ -138,3 +138,67 @@ python3 -m pytest tests/ -v
 | `kafka-python`       | Kafka consumer client          |
 | `sqlalchemy`         | Database ORM / connection pool |
 | `psycopg2-binary`    | PostgreSQL driver              |
+
+
+
+# Create virtual environment
+
+python3 -m venv airflow-venv
+
+# Activate virtual environment
+
+source airflow-venv/bin/activate
+
+# Install airflow
+
+export AIRFLOW_VERSION=2.10.0
+export PYTHON_VERSION=3.11
+
+pip3 install \
+"apache-airflow==${AIRFLOW_VERSION}" \
+--constraint \
+"https://raw.githubusercontent.com/apache/airflow/constraints-${AIRFLOW_VERSION}/constraints-${PYTHON_VERSION}.txt"
+
+# To check the airflow version
+
+airflow version
+
+# Initialize airflow - Choose a home directory
+
+export AIRFLOW_HOME=~/airflow
+
+airflow db migrate
+
+# Create Admin User
+
+airflow users create \
+--username admin \
+--firstname Rohith \
+--lastname Nandakumar \
+--role Admin \
+--email rohithkumar1990@gmail.com \
+--password admin
+
+mkdir dags
+
+cd dags
+
+Place your 'employee_etl_dag.py' file in this directory - /Users/r0n01gu/airflow/dags
+
+# Start Scheduler
+
+# Terminal 1
+airflow scheduler
+
+# Terminal 2
+airflow webserver --port 8081
+
+Open http://localhost:8081 -> username: admin -> password: admin
+
+Find the dag using the dag ID -> example: employee_etl_pipeline -> Enable it and trigger the DAG
+
+
+
+
+
+
